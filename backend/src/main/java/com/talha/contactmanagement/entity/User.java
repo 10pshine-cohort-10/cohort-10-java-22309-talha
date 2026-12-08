@@ -18,10 +18,10 @@ public class User {
     @Column(name = "last_name", nullable = false, length = 80)
     private String lastName;
 
-    @Column(length = 255, unique = true)
+    @Column(length = 255)
     private String email;
 
-    @Column(length = 30, unique = true)
+    @Column(length = 30)
     private String phone;
 
     @Column(name = "password_hash", nullable = false, length = 255)
