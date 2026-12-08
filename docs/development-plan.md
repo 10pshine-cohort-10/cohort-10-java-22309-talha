@@ -8,10 +8,12 @@
 - [x] Document architecture and local setup
 
 ## Phase 2 — Backend Persistence
-- [ ] Add JPA entities and relationship mappings
-- [ ] Add repositories
+- [x] Add JPA entities and relationship mappings
+- [x] Add repositories
 - [ ] Add DTOs and validation
 - [ ] Verify SQL Server connectivity and schema validation
+
+Persistence foundation now includes User, Contact, ContactEmail, and ContactPhone entities, repository queries for account lookup and user-scoped paginated contact search, and H2 repository tests for search and ownership isolation. SQL Server uses filtered unique indexes so multiple email-only or phone-only accounts are supported.
 
 ## Phase 3 — Authentication
 - [ ] Registration and login services
