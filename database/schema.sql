@@ -10,10 +10,12 @@ CREATE TABLE dbo.users (
     password_hash NVARCHAR(255) NOT NULL,
     created_at DATETIME2 NOT NULL CONSTRAINT df_users_created_at DEFAULT SYSUTCDATETIME(),
     updated_at DATETIME2 NOT NULL CONSTRAINT df_users_updated_at DEFAULT SYSUTCDATETIME(),
-    CONSTRAINT uq_users_email UNIQUE (email),
-    CONSTRAINT uq_users_phone UNIQUE (phone),
     CONSTRAINT ck_users_email_or_phone CHECK (email IS NOT NULL OR phone IS NOT NULL)
 );
+
+-- Filtered unique indexes allow multiple users to register with only a phone or only an email.
+CREATE UNIQUE INDEX ux_users_email_not_null ON dbo.users(email) WHERE email IS NOT NULL;
+CREATE UNIQUE INDEX ux_users_phone_not_null ON dbo.users(phone) WHERE phone IS NOT NULL;
 
 CREATE TABLE dbo.contacts (
     id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
