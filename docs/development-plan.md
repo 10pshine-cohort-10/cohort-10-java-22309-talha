@@ -10,10 +10,10 @@
 ## Phase 2 — Backend Persistence
 - [x] Add JPA entities and relationship mappings
 - [x] Add repositories
-- [ ] Add DTOs and validation
+- [x] Add DTOs and validation
 - [ ] Verify SQL Server connectivity and schema validation
 
-Persistence foundation now includes User, Contact, ContactEmail, and ContactPhone entities, repository queries for account lookup and user-scoped paginated contact search, and H2 repository tests for search and ownership isolation. SQL Server uses filtered unique indexes so multiple email-only or phone-only accounts are supported.
+Persistence foundation now includes User, Contact, ContactEmail, and ContactPhone entities, repository queries for account lookup and user-scoped paginated contact search, and H2 repository tests for search and ownership isolation. SQL Server uses filtered unique indexes so multiple email-only or phone-only accounts are supported.\n\nThe API DTO layer now defines validated registration, login, and password-change requests; user profile and authentication responses; contact requests with nested validation for up to 20 labeled email addresses and phone numbers; contact response models; and a reusable paginated response model.
 
 ## Phase 3 — Authentication
 - [ ] Registration and login services
