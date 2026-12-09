@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:contact_test;MODE=MSSQLServer;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;INIT=CREATE SCHEMA IF NOT EXISTS dbo
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+app:
+  jwt:
+    secret: dGVzdC1vbmx5LWtleS1mb3ItY29udGFjdC1tYW5hZ2VtZW50LXNlcnZpY2U=
+    expiration-minutes: 60

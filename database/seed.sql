@@ -1,0 +1,3 @@
+-- Optional local development seed data.
+-- Create users through the registration API after authentication is implemented.
+-- Never insert plain-text passwords into this database.
