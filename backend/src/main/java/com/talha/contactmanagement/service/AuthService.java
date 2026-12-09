@@ -12,7 +12,7 @@ import com.talha.contactmanagement.repository.UserRepository;
 import com.talha.contactmanagement.security.CustomUserDetailsService;
 import com.talha.contactmanagement.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -77,7 +77,7 @@ public class AuthService {
             authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(user.getId().toString(), request.password())
             );
-        } catch (BadCredentialsException exception) {
+        } catch (AuthenticationException exception) {
             throw new BadRequestException("Invalid email/phone number or password");
         }
 
