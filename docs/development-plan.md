@@ -15,7 +15,7 @@
 
 Persistence foundation now includes User, Contact, ContactEmail, and ContactPhone entities, repository queries for account lookup and user-scoped paginated contact search, and H2 repository tests for search and ownership isolation. SQL Server uses filtered unique indexes so multiple email-only or phone-only accounts are supported.\n\nThe API DTO layer now defines validated registration, login, and password-change requests; user profile and authentication responses; contact requests with nested validation for up to 20 labeled email addresses and phone numbers; contact response models; and a reusable paginated response model.
 
-The backend now has a global REST exception handler with consistent error responses, field-validation details, safe unexpected-error messages, and database-conflict handling. ContactService implements create, detail, paginated/search listing, update, and delete operations. All contact lookups are scoped by the authenticated account's user ID; page sizes are capped at 100.\n\n## Phase 3 — Authentication
+The backend now has a global REST exception handler with consistent error responses, field-validation details, safe unexpected-error messages, and database-conflict handling. ContactService and ContactController implement create, detail, paginated/search listing, update, and delete REST operations. All contact lookups are scoped by the authenticated account's user ID; page sizes are capped at 100.\n\n## Phase 3 — Authentication
 - [x] Registration and login services
 - [x] BCrypt password hashing
 - [x] JWT generation and validation
