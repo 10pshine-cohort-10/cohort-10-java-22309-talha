@@ -13,6 +13,11 @@ export function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
+function notifyUnauthorized() {
+  clearToken();
+  window.dispatchEvent(new Event("contact-manager:unauthorized"));
+}
+
 export async function apiRequest(path, options = {}) {
   const headers = new Headers(options.headers || {});
   if (options.body && !(options.body instanceof FormData)) {
@@ -30,13 +35,21 @@ export async function apiRequest(path, options = {}) {
 
   if (response.status === 204) return null;
   const contentType = response.headers.get("content-type") || "";
-  const payload = contentType.includes("application/json") ? await response.json() : await response.text();
+  let payload;
+  try {
+    payload = contentType.includes("application/json") ? await response.json() : await response.text();
+  } catch {
+    payload = null;
+  }
 
   if (!response.ok) {
-    if (response.status === 401) clearToken();
+    if (response.status === 401) notifyUnauthorized();
+    const validationMessage = payload?.validationErrors
+      ? Object.entries(payload.validationErrors).map(([field, message]) => `${field}: ${message}`).join(" · ")
+      : "";
     const message = typeof payload === "string"
       ? payload
-      : payload?.message || payload?.error || payload?.details || "The request could not be completed.";
+      : validationMessage || payload?.message || payload?.error || "The request could not be completed.";
     throw new Error(message);
   }
   return payload;
