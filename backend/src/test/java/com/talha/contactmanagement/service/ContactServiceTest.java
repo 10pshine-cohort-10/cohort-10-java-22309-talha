@@ -41,7 +41,6 @@ class ContactServiceTest {
         when(contactRepository.save(any(Contact.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         ContactRequest request = new ContactRequest("Ada", "Lovelace", "Engineer", List.of(), List.of());
-        Contact result = null;
         var response = contactService.create(7L, request);
 
         ArgumentCaptor<Contact> captor = ArgumentCaptor.forClass(Contact.class);
