@@ -28,3 +28,21 @@ mvn spring-boot:run
 ```
 
 Hibernate uses `ddl-auto: validate`; the application will not create or modify the database schema automatically.
+
+
+## Authentication configuration
+
+Set the following environment variables before starting the backend:
+
+- `JWT_SECRET`: Base64-encoded random secret containing at least 32 bytes. Do not commit the real secret.
+- `JWT_EXPIRATION_MINUTES`: Access-token lifetime in minutes (defaults to 60).
+- `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`: SQL Server connection settings.
+
+Authentication endpoints:
+
+- `POST /api/auth/register` — create an account and return a bearer token.
+- `POST /api/auth/login` — sign in using an email address or phone number and password.
+- `GET /api/auth/profile` — get the signed-in account profile (Bearer token required).
+- `PUT /api/auth/password` — change the signed-in account password (Bearer token required).
+
+Send the access token on protected requests using `Authorization: Bearer <token>`.
