@@ -20,7 +20,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         User user = findUser(identifier);
 
         return org.springframework.security.core.userdetails.User
-            .withUsername(user.getId().toString())
+            .withUsername("user:" + user.getId())
             .password(user.getPasswordHash())
             .authorities("ROLE_USER")
             .build();
