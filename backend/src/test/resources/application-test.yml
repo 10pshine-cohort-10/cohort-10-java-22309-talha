@@ -8,3 +8,8 @@ spring:
     hibernate:
       ddl-auto: create-drop
     open-in-view: false
+
+app:
+  jwt:
+    secret: dGVzdC1vbmx5LWtleS1mb3ItY29udGFjdC1tYW5hZ2VtZW50LXNlcnZpY2U=
+    expiration-minutes: 60
