@@ -8,17 +8,22 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(Boolean(getToken()));
 
   useEffect(() => {
+    const handleUnauthorized = () => setUser(null);
+    window.addEventListener("contact-manager:unauthorized", handleUnauthorized);
+
     if (!getToken()) {
       setLoading(false);
-      return;
+    } else {
+      authApi.profile()
+        .then(setUser)
+        .catch(() => {
+          clearToken();
+          setUser(null);
+        })
+        .finally(() => setLoading(false));
     }
-    authApi.profile()
-      .then(setUser)
-      .catch(() => {
-        clearToken();
-        setUser(null);
-      })
-      .finally(() => setLoading(false));
+
+    return () => window.removeEventListener("contact-manager:unauthorized", handleUnauthorized);
   }, []);
 
   async function login(identifier, password) {
