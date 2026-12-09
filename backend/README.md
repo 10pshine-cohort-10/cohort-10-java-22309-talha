@@ -46,3 +46,12 @@ Authentication endpoints:
 - `PUT /api/auth/password` — change the signed-in account password (Bearer token required).
 
 Send the access token on protected requests using `Authorization: Bearer <token>`.
+
+
+Contact endpoints (all require a bearer token):
+
+- `GET /api/contacts?search=&page=0&size=10` — list contacts with optional first/last-name search and pagination.
+- `GET /api/contacts/{contactId}` — retrieve one contact and its email/phone details.
+- `POST /api/contacts` — create a contact.
+- `PUT /api/contacts/{contactId}` — replace a contact's details and labeled email/phone lists.
+- `DELETE /api/contacts/{contactId}` — delete a contact.
