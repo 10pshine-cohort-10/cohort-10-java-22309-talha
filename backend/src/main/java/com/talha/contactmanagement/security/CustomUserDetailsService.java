@@ -17,9 +17,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String identifier) throws UsernameNotFoundException {
-        User user = userRepository.findByEmailIgnoreCase(identifier)
-            .or(() -> userRepository.findByPhone(identifier))
-            .orElseThrow(() -> new UsernameNotFoundException("Account not found"));
+        User user = findUser(identifier);
 
         return org.springframework.security.core.userdetails.User
             .withUsername(user.getId().toString())
@@ -32,5 +30,14 @@ public class CustomUserDetailsService implements UserDetailsService {
         return userRepository.findByEmailIgnoreCase(identifier)
             .or(() -> userRepository.findByPhone(identifier))
             .orElseThrow(() -> new UsernameNotFoundException("Account not found"));
+    }
+
+    private User findUser(String identifier) {
+        try {
+            return userRepository.findById(Long.parseLong(identifier))
+                .orElseThrow(() -> new UsernameNotFoundException("Account not found"));
+        } catch (NumberFormatException exception) {
+            return findAccountByIdentifier(identifier);
+        }
     }
 }
