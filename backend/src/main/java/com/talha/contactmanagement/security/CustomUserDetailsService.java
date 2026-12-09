@@ -33,11 +33,14 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     private User findUser(String identifier) {
-        try {
-            return userRepository.findById(Long.parseLong(identifier))
-                .orElseThrow(() -> new UsernameNotFoundException("Account not found"));
-        } catch (NumberFormatException exception) {
-            return findAccountByIdentifier(identifier);
+        if (identifier.startsWith("user:")) {
+            try {
+                return userRepository.findById(Long.parseLong(identifier.substring(5)))
+                    .orElseThrow(() -> new UsernameNotFoundException("Account not found"));
+            } catch (NumberFormatException exception) {
+                throw new UsernameNotFoundException("Account not found");
+            }
         }
+        return findAccountByIdentifier(identifier);
     }
 }
