@@ -62,7 +62,7 @@ public class AuthService {
         User savedUser = userRepository.save(user);
 
         UserDetails userDetails = org.springframework.security.core.userdetails.User
-            .withUsername(savedUser.getId().toString())
+            .withUsername("user:" + savedUser.getId())
             .password(savedUser.getPasswordHash())
             .authorities("ROLE_USER")
             .build();
@@ -71,18 +71,23 @@ public class AuthService {
 
     public AuthResponse login(LoginRequest request) {
         String identifier = request.identifier().trim();
-        User user = userDetailsService.findAccountByIdentifier(identifier);
+        User user;
+        try {
+            user = userDetailsService.findAccountByIdentifier(identifier);
+        } catch (org.springframework.security.core.userdetails.UsernameNotFoundException exception) {
+            throw new BadRequestException("Invalid email/phone number or password");
+        }
 
         try {
             authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(user.getId().toString(), request.password())
+                new UsernamePasswordAuthenticationToken("user:" + user.getId(), request.password())
             );
         } catch (AuthenticationException exception) {
             throw new BadRequestException("Invalid email/phone number or password");
         }
 
         UserDetails userDetails = org.springframework.security.core.userdetails.User
-            .withUsername(user.getId().toString())
+            .withUsername("user:" + user.getId())
             .password(user.getPasswordHash())
             .authorities("ROLE_USER")
             .build();
