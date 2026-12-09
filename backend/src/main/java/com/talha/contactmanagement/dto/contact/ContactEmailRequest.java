@@ -6,5 +6,5 @@ import jakarta.validation.constraints.Size;
 
 public record ContactEmailRequest(
     @NotBlank @Email @Size(max = 255) String email,
-    @NotBlank @Size(max = 40) String label
+    @NotBlank @Size(max = 30) String label
 ) {}
